@@ -21,7 +21,6 @@ import github.kasuminova.mmce.compat.client.GlStateManager;
 import net.minecraft.client.resources.I18n;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.util.ResourceLocation;
-import github.kasuminova.mmce.compat.MathHelper;
 import org.lwjgl.input.Mouse;
 
 import java.util.ArrayList;
@@ -41,6 +40,9 @@ public class GuiFactoryController extends GuiContainerBase<ContainerFactoryContr
     private static final int              FACTORY_ELEMENT_HEIGHT    = 32;
     private static final int              TEXT_DRAW_OFFSET_X        = 113;
     private static final int              TEXT_DRAW_OFFSET_Y        = 12;
+    // Inner right and bottom margins of the status panel in guifactory.png, in GUI pixels.
+    private static final int              STATUS_TEXT_RIGHT         = 246;
+    private static final int              STATUS_TEXT_BOTTOM        = 122;
     private static final int              RECIPE_QUEUE_OFFSET_X     = 8;
     private static final int              RECIPE_QUEUE_OFFSET_Y     = 8;
 
@@ -54,26 +56,29 @@ public class GuiFactoryController extends GuiContainerBase<ContainerFactoryContr
         this.ySize = 213;
     }
 
-    private static int drawBlueprintInfo(int offsetX, int y, FontRenderer fr, DynamicMachine machine, boolean formed) {
-        String drawnHead;
-        int offsetY = y;
-
-        if (machine != null) {
-            drawnHead = I18n.format("gui.controller.blueprint", "");
-            List<String> out = fr.listFormattedStringToWidth(machine.getLocalizedName(), MathHelper.floor(135 * (1 / GuiFactoryController.FONT_SCALE)));
-            fr.drawStringWithShadow(drawnHead, offsetX, offsetY, 0xFFFFFF);
-            for (String draw : out) {
-                offsetY += 10;
-                fr.drawStringWithShadow(draw, offsetX, offsetY, 0xFFFFFF);
-            }
-            offsetY += 15;
-        } else if (!formed) {
-            drawnHead = I18n.format("gui.controller.blueprint", I18n.format("gui.controller.blueprint.none"));
-            fr.drawStringWithShadow(drawnHead, offsetX, offsetY, 0xFFFFFF);
-            offsetY += 15;
+    /** Draw a paragraph and return the next line's Y in scaled font coordinates. */
+    private int drawStatusText(int y, String text) {
+        int x = (int) (TEXT_DRAW_OFFSET_X / FONT_SCALE);
+        int width = (int) ((STATUS_TEXT_RIGHT - TEXT_DRAW_OFFSET_X) / FONT_SCALE);
+        int bottom = (int) (STATUS_TEXT_BOTTOM / FONT_SCALE);
+        FontRenderer fr = fontRendererObj;
+        List<String> lines = fr.listFormattedStringToWidth(text, width);
+        for (String line : lines) {
+            if (y + fr.FONT_HEIGHT + 1 > bottom) break;
+            fr.drawStringWithShadow(line, x, y, 0xFFFFFF);
+            y += fr.FONT_HEIGHT + 1;
         }
+        return y;
+    }
 
-        return offsetY;
+    private int drawBlueprintInfo(int y, DynamicMachine machine, boolean formed) {
+        if (machine != null) {
+            y = drawStatusText(y, I18n.format("gui.controller.blueprint", ""));
+            return drawStatusText(y, machine.getLocalizedName()) + 5;
+        } else if (!formed) {
+            return drawStatusText(y, I18n.format("gui.controller.blueprint", I18n.format("gui.controller.blueprint.none"))) + 5;
+        }
+        return y;
     }
 
     @Override
@@ -192,20 +197,13 @@ public class GuiFactoryController extends GuiContainerBase<ContainerFactoryContr
     private void drawFactoryStatus() {
         GlStateManager.pushMatrix();
         GlStateManager.scale(FONT_SCALE, FONT_SCALE, FONT_SCALE);
-        int offsetX = (int) (TEXT_DRAW_OFFSET_X / FONT_SCALE);
         int offsetY = TEXT_DRAW_OFFSET_Y;
 
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
-        FontRenderer fr = this.fontRendererObj;
 
         int redstone = Worlds.getStrongPower(factory.getWorld(), factory.getPos());
         if (redstone > 0) {
-            String drawnStop = I18n.format("gui.controller.status.redstone_stopped");
-            List<String> out = fr.listFormattedStringToWidth(drawnStop, MathHelper.floor(135 * (1 / FONT_SCALE)));
-            for (String draw : out) {
-                fr.drawStringWithShadow(draw, offsetX, offsetY, 0xFFFFFF);
-                offsetY += 10;
-            }
+            drawStatusText(offsetY, I18n.format("gui.controller.status.redstone_stopped"));
 
             GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
             GlStateManager.popMatrix();
@@ -213,23 +211,23 @@ public class GuiFactoryController extends GuiContainerBase<ContainerFactoryContr
         }
 
         DynamicMachine machine = factory.getBlueprintMachine();
-        offsetY = drawBlueprintInfo(offsetX, offsetY, fr, machine, factory.isStructureFormed());
+        offsetY = drawBlueprintInfo(offsetY, machine, factory.isStructureFormed());
 
         DynamicMachine found = factory.getFoundMachine();
-        offsetY = drawStructureInfo(offsetX, offsetY, fr, found);
+        offsetY = drawStructureInfo(offsetY, found);
 
         if (!factory.isStructureFormed()) {
             GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
             GlStateManager.popMatrix();
             return;
         }
-        offsetY += 15;
+        offsetY += 5;
 
-        offsetY = drawFactoryRecipeSearchStatusInfo(offsetX, offsetY, fr);
+        offsetY = drawFactoryRecipeSearchStatusInfo(offsetY);
 
         int tmp = offsetY;
-        offsetY = drawFactoryThreadsInfo(offsetX, offsetY, fr);
-        offsetY = drawParallelismInfo(offsetX, offsetY, fr);
+        offsetY = drawFactoryThreadsInfo(offsetY);
+        offsetY = drawParallelismInfo(offsetY);
         if (tmp != offsetY) {
             offsetY += 5;
         }
@@ -237,53 +235,35 @@ public class GuiFactoryController extends GuiContainerBase<ContainerFactoryContr
         int usedTimeCache = TileMultiblockMachineController.usedTimeCache;
         float searchUsedTimeCache = TileMultiblockMachineController.searchUsedTimeCache;
         String workMode = TileMultiblockMachineController.workModeCache.getDisplayName();
-        fr.drawStringWithShadow(String.format("Avg: %sμs/t (Search: %sms), WorkMode: %s",
-                usedTimeCache,
-                MiscUtils.formatFloat(searchUsedTimeCache / 1000F, 2),
-                workMode),
-            offsetX, offsetY, 0xFFFFFF
-        );
+        drawStatusText(offsetY, String.format("Avg: %sμs/t (Search: %sms), WorkMode: %s",
+            usedTimeCache, MiscUtils.formatFloat(searchUsedTimeCache / 1000F, 2), workMode));
 
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
         GlStateManager.popMatrix();
     }
 
-    private int drawFactoryRecipeSearchStatusInfo(int offsetX, int y, FontRenderer fr) {
+    private int drawFactoryRecipeSearchStatusInfo(int y) {
         if (!factory.hasIdleThread()) {
             return y;
         }
-        int offsetY = y;
-
-        String status = I18n.format("gui.controller.status");
-        fr.drawStringWithShadow(status, offsetX, offsetY, 0xFFFFFF);
+        y = drawStatusText(y, I18n.format("gui.controller.status"));
         String statusKey = factory.getControllerStatus().getUnlocMessage();
-
-        List<String> out = fr.listFormattedStringToWidth(I18n.format(statusKey), MathHelper.floor(135 * (1 / FONT_SCALE)));
-        for (String draw : out) {
-            offsetY += 10;
-            fr.drawStringWithShadow(draw, offsetX, offsetY, 0xFFFFFF);
-        }
-
-        return offsetY + 15;
+        return drawStatusText(y, I18n.format(statusKey)) + 5;
     }
 
-    private int drawFactoryThreadsInfo(int offsetX, int offsetY, FontRenderer fr) {
+    private int drawFactoryThreadsInfo(int y) {
         if (factory.getMaxThreads() <= 0) {
-            return offsetY;
+            return y;
         }
-        fr.drawStringWithShadow(I18n.format("gui.factory.threads",
-                factory.getFactoryRecipeThreadList().size(), factory.getMaxThreads()),
-            offsetX, offsetY, 0xFFFFFF);
-        return offsetY + 10;
+        return drawStatusText(y, I18n.format("gui.factory.threads",
+            factory.getFactoryRecipeThreadList().size(), factory.getMaxThreads()));
     }
 
-    private int drawParallelismInfo(int offsetX, int y, FontRenderer fr) {
-        int offsetY = y;
-
+    private int drawParallelismInfo(int y) {
         int parallelism = 1;
         int maxParallelism = factory.getTotalParallelism();
         if (maxParallelism <= 1) {
-            return offsetY;
+            return y;
         }
 
         for (FactoryRecipeThread thread : factory.getFactoryRecipeThreadList()) {
@@ -300,60 +280,30 @@ public class GuiFactoryController extends GuiContainerBase<ContainerFactoryContr
         }
 
         if (parallelism <= 1) {
-            return offsetY;
+            return y;
         }
 
-        String parallelismStr = I18n.format("gui.controller.parallelism", parallelism);
-        fr.drawStringWithShadow(parallelismStr, offsetX, offsetY, 0xFFFFFF);
-        offsetY += 10;
-        String maxParallelismStr = I18n.format("gui.controller.max_parallelism", maxParallelism);
-        fr.drawStringWithShadow(maxParallelismStr, offsetX, offsetY, 0xFFFFFF);
-        offsetY += 10;
-
-        return offsetY;
+        y = drawStatusText(y, I18n.format("gui.controller.parallelism", parallelism));
+        return drawStatusText(y, I18n.format("gui.controller.max_parallelism", maxParallelism));
     }
 
-    private int drawStructureInfo(int offsetX, int y, FontRenderer fr, DynamicMachine found) {
-        int offsetY = y;
-        String drawnHead;
-
-        if (found != null) {
-            drawnHead = I18n.format("gui.controller.structure", "");
-            List<String> out = fr.listFormattedStringToWidth(found.getLocalizedName(), MathHelper.floor(135 * (1 / GuiFactoryController.FONT_SCALE)));
-            fr.drawStringWithShadow(drawnHead, offsetX, offsetY, 0xFFFFFF);
-            for (String draw : out) {
-                offsetY += 10;
-                fr.drawStringWithShadow(draw, offsetX, offsetY, 0xFFFFFF);
-            }
-
-            offsetY = drawExtraInfo(offsetX, offsetY, fr);
-        } else {
-            drawnHead = I18n.format("gui.controller.structure", I18n.format("gui.controller.structure.none"));
-            fr.drawStringWithShadow(drawnHead, offsetX, offsetY, 0xFFFFFF);
-            offsetY += 15;
+    private int drawStructureInfo(int y, DynamicMachine found) {
+        if (found == null) {
+            return drawStatusText(y, I18n.format("gui.controller.structure", I18n.format("gui.controller.structure.none")));
         }
+        y = drawStatusText(y, I18n.format("gui.controller.structure", ""));
+        y = drawStatusText(y, found.getLocalizedName());
 
-        return offsetY;
-    }
-
-    private int drawExtraInfo(int offsetX, int y, FontRenderer fr) {
-        int offsetY = y;
         ControllerGUIRenderEvent event = new ControllerGUIRenderEvent(factory);
         event.postEvent();
-
         String[] extraInfo = event.getExtraInfo();
         if (extraInfo.length != 0) {
-            List<String> waitForDraw = new ArrayList<>();
-            for (String s : extraInfo) {
-                waitForDraw.addAll(fr.listFormattedStringToWidth(s, MathHelper.floor(135 * (1 / GuiFactoryController.FONT_SCALE))));
-            }
-            offsetY += 5;
-            for (String s : waitForDraw) {
-                offsetY += 10;
-                fr.drawStringWithShadow(s, offsetX, offsetY, 0xFFFFFF);
+            y += 5;
+            for (String line : extraInfo) {
+                y = drawStatusText(y, line);
             }
         }
-        return offsetY;
+        return y;
     }
 
     @Override
