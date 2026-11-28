@@ -28,7 +28,7 @@ import hellfirepvp.modularmachinery.common.machine.DynamicMachine;
 import hellfirepvp.modularmachinery.common.machine.IOType;
 import hellfirepvp.modularmachinery.common.util.MiscUtils;
 import net.minecraft.client.resources.I18n;
-import net.minecraft.item.Item;
+import net.minecraft.block.Block;
 import net.minecraft.item.ItemStack;
 import net.minecraft.util.EnumChatFormatting;
 import net.minecraftforge.fluids.FluidStack;
@@ -506,8 +506,9 @@ public class MachineRecipeHandler extends TemplateRecipeHandler {
     }
 
     private boolean isCatalyst(ItemStack stack) {
-        BlockController controller = BlockController.getControllerWithMachine(machine);
-        return controller != null && stack != null && stack.getItem() == Item.getItemFromBlock(controller);
+        return !ItemStacks.isEmpty(stack)
+            && Block.getBlockFromItem(stack.getItem()) instanceof BlockController controller
+            && machine.equals(controller.getParentMachine());
     }
 
     // ---------------- 绘制 ----------------
