@@ -1,0 +1,24 @@
+{
+  "machine": "energy_test",
+  "registryName": "energy_test_burn",
+  "recipeTime": 20,
+  "requirements": [
+    {
+      "type": "modularmachinery:item",
+      "io-type": "input",
+      "item": "minecraft:cobblestone",
+      "amount": 1
+    },
+    {
+      "type": "modularmachinery:energy",
+      "io-type": "input",
+      "energyPerTick": 100
+    },
+    {
+      "type": "modularmachinery:item",
+      "io-type": "output",
+      "item": "minecraft:stone",
+      "amount": 1
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "machine": "magic_test",
+  "registryName": "magic_aspect_in",
+  "recipeTime": 10,
+  "requirements": [
+    {
+      "type": "modularmachinery:item",
+      "io-type": "input",
+      "item": "minecraft:cobblestone",
+      "amount": 1
+    },
+    {
+      "type": "modularmachinery:aspect",
+      "io-type": "input",
+      "aspect": "ignis",
+      "amount": 8
+    },
+    {
+      "type": "modularmachinery:item",
+      "io-type": "output",
+      "item": "minecraft:stone",
+      "amount": 1
+    }
+  ]
+}

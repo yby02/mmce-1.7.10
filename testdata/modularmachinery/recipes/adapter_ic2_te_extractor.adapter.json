@@ -1,0 +1,12 @@
+{
+  "machine": "adapter_ic2",
+  "adapter": "ic2:te_extractor",
+  "modifiers": [
+    {
+      "target": "modularmachinery:duration",
+      "io": "input",
+      "operation": 1,
+      "multiplier": 0.1
+    }
+  ]
+}

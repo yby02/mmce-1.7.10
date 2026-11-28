@@ -1,0 +1,26 @@
+{
+  "registryname": "logic_test",
+  "localizedname": "逻辑测试机",
+  "has-factory": true,
+  "color": "4A7FB0",
+  "parts": [
+    { "x": [-1, 0, 1], "y": -1, "z": [0, 1, 2], "elements": "modularmachinery:blockcasing@0" },
+
+    { "x": -1, "y": 0, "z": 0, "elements": "modularmachinery:blockinputbus" },
+    { "x": 1, "y": 0, "z": 0, "elements": "modularmachinery:blockoutputbus" },
+    { "x": -1, "y": 0, "z": 1, "elements": "modularmachinery:blockparallelcontroller" },
+    { "x": 0, "y": 0, "z": 1, "elements": "modularmachinery:blockcasing@0" },
+    { "x": 1, "y": 0, "z": 1, "elements": "modularmachinery:blockupgradebus" },
+    { "x": -1, "y": 0, "z": 2, "elements": "modularmachinery:blocksmartinterface" },
+    { "x": 0, "y": 0, "z": 2, "elements": "modularmachinery:blockcasing@0" },
+    { "x": 1, "y": 0, "z": 2, "elements": ["modularmachinery:blockcasing@0", "modularmachinery:blockupgradebus"] }
+  ],
+  "modifiers": [
+    {
+      "x": 0, "y": 1, "z": 1,
+      "elements": "minecraft:gold_block",
+      "description": "金块：配方时间减半",
+      "modifier": { "io": "input", "target": "modularmachinery:duration", "multiplier": 0.5, "operation": 1 }
+    }
+  ]
+}

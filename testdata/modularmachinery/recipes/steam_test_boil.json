@@ -1,0 +1,19 @@
+{
+  "machine": "steam_test",
+  "registryName": "steam_test_boil",
+  "recipeTime": 20,
+  "requirements": [
+    {
+      "type": "modularmachinery:item",
+      "io-type": "input",
+      "item": "minecraft:coal",
+      "amount": 1
+    },
+    {
+      "type": "modularmachinery:fluid",
+      "io-type": "output",
+      "fluid": "steam",
+      "amount": 4000
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "machine": "adapter_tic",
+  "adapter": "tconstruct:smeltery_alloy",
+  "modifiers": [
+    {
+      "target": "modularmachinery:duration",
+      "io": "input",
+      "operation": 1,
+      "multiplier": 0.1
+    }
+  ]
+}

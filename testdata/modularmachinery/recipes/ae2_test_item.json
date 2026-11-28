@@ -1,0 +1,19 @@
+{
+  "machine": "ae2_test",
+  "registryName": "ae2_test_item",
+  "recipeTime": 20,
+  "requirements": [
+    {
+      "type": "modularmachinery:item",
+      "io-type": "input",
+      "item": "minecraft:cobblestone",
+      "amount": 4
+    },
+    {
+      "type": "modularmachinery:item",
+      "io-type": "output",
+      "item": "minecraft:stone",
+      "amount": 4
+    }
+  ]
+}

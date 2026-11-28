@@ -1,0 +1,27 @@
+{
+  "machine": "env_test",
+  "registryName": "env_dim_nether",
+  "recipeTime": 10,
+  "requirements": [
+    {
+      "type": "modularmachinery:item",
+      "io-type": "input",
+      "item": "minecraft:dirt",
+      "amount": 1
+    },
+    {
+      "type": "modularmachinery:item",
+      "io-type": "output",
+      "item": "minecraft:grass",
+      "amount": 1
+    },
+    {
+      "type": "gugu-utils:environment",
+      "io-type": "input",
+      "subType": "dimension",
+      "dimensions": [
+        -1
+      ]
+    }
+  ]
+}

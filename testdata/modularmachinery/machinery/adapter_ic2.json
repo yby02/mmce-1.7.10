@@ -1,0 +1,66 @@
+{
+  "registryname": "adapter_ic2",
+  "localizedname": "IC2 适配器测试机",
+  "color": "5A6E8C",
+  "parts": [
+    {
+      "x": [
+        -1,
+        0,
+        1
+      ],
+      "y": -1,
+      "z": [
+        0,
+        1,
+        2
+      ],
+      "elements": "modularmachinery:blockcasing@0"
+    },
+    {
+      "x": -1,
+      "y": 0,
+      "z": 0,
+      "elements": "modularmachinery:blockinputbus"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "elements": "modularmachinery:blockoutputbus"
+    },
+    {
+      "x": -1,
+      "y": 0,
+      "z": 1,
+      "elements": "modularmachinery:blockfluidinputhatch"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "elements": "modularmachinery:blockenergyinputhatch"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 1,
+      "elements": "modularmachinery:blockfluidoutputhatch"
+    },
+    {
+      "x": -1,
+      "y": 0,
+      "z": 2,
+      "elements": "modularmachinery:blockfluidinputhatch"
+    },
+    {
+      "x": [
+        0,
+        1
+      ],
+      "y": 0,
+      "z": 2,
+      "elements": "modularmachinery:blockcasing@0"
+    }
+  ]
+}

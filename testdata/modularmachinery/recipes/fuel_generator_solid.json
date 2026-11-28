@@ -1,0 +1,9 @@
+{
+  "machine": "fuel_generator",
+  "registryName": "fuel_generator_solid",
+  "recipeTime": 400,
+  "requirements": [
+    { "type": "modularmachinery:item",   "io-type": "input",  "item": "any:fuel", "time": 1600 },
+    { "type": "modularmachinery:energy", "io-type": "output", "energyPerTick": 40 }
+  ]
+}

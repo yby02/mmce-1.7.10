@@ -1,0 +1,12 @@
+{
+  "registryname": "gas_electrolyzer",
+  "localizedname": "气体电解槽（测试）",
+  "requires-blueprint": false,
+  "color": "4F8FBF",
+  "parts": [
+    { "x": [-1, 1], "y": 0, "z": 0, "elements": "modularmachinery:blockcasing@0" },
+    { "x": -1, "y": 0, "z": 1, "elements": "modularmachinery:blockfluidoutputhatch" },
+    { "x": 0, "y": 0, "z": 1, "elements": "modularmachinery:blockenergyinputhatch" },
+    { "x": 1, "y": 0, "z": 1, "elements": "modularmachinery:blockfluidinputhatch" }
+  ]
+}

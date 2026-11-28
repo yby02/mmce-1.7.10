@@ -1,0 +1,37 @@
+{
+  "registryname": "energy_test",
+  "localizedname": "能量测试机",
+  "color": "B08A3F",
+  "parts": [
+    {
+      "x": -1,
+      "y": 0,
+      "z": 0,
+      "elements": "modularmachinery:blockenergyinputhatch"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "elements": "modularmachinery:blockenergyoutputhatch"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "elements": "modularmachinery:blockinputbus"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "elements": "modularmachinery:blockoutputbus"
+    },
+    {
+      "x": 0,
+      "y": -1,
+      "z": 0,
+      "elements": "modularmachinery:blockcasing@0"
+    }
+  ]
+}

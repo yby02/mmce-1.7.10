@@ -1,0 +1,12 @@
+{
+  "machine": "mek_eio_assembler",
+  "registryName": "mek_eio_electrical_steel",
+  "recipeTime": 60,
+  "requirements": [
+    { "type": "modularmachinery:energy", "io-type": "input",  "energyPerTick": 20 },
+    { "type": "modularmachinery:item",   "io-type": "input",  "item": "ore:ingotSteel", "amount": 1 },
+    { "type": "modularmachinery:item",   "io-type": "input",  "item": "ore:dustRedstone", "amount": 1 },
+    { "type": "modularmachinery:fluid",  "io-type": "input",  "fluid": "water", "amount": 250 },
+    { "type": "modularmachinery:item",   "io-type": "output", "item": "EnderIO:itemAlloy@0", "amount": 1 }
+  ]
+}

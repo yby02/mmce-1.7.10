@@ -1,0 +1,9 @@
+{
+  "machine": "fuel_generator",
+  "registryName": "fuel_generator_lava",
+  "recipeTime": 200,
+  "requirements": [
+    { "type": "modularmachinery:fluid",  "io-type": "input",  "fluid": "lava", "amount": 100 },
+    { "type": "modularmachinery:energy", "io-type": "output", "energyPerTick": 20 }
+  ]
+}

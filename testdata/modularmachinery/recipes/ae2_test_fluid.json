@@ -1,0 +1,19 @@
+{
+  "machine": "ae2_test",
+  "registryName": "ae2_test_fluid",
+  "recipeTime": 20,
+  "requirements": [
+    {
+      "type": "modularmachinery:fluid",
+      "io-type": "input",
+      "fluid": "water",
+      "amount": 1000
+    },
+    {
+      "type": "modularmachinery:fluid",
+      "io-type": "output",
+      "fluid": "lava",
+      "amount": 1000
+    }
+  ]
+}

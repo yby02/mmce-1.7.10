@@ -1,0 +1,24 @@
+{
+  "machine": "magic_test",
+  "registryName": "magic_lp_in",
+  "recipeTime": 10,
+  "requirements": [
+    {
+      "type": "modularmachinery:item",
+      "io-type": "input",
+      "item": "minecraft:clay_ball",
+      "amount": 1
+    },
+    {
+      "type": "modularmachinery:lifeessence",
+      "io-type": "input",
+      "amount": 500
+    },
+    {
+      "type": "modularmachinery:item",
+      "io-type": "output",
+      "item": "minecraft:brick",
+      "amount": 1
+    }
+  ]
+}

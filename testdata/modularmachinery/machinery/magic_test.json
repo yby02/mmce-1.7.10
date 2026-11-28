@@ -1,0 +1,61 @@
+{
+  "registryname": "magic_test",
+  "localizedname": "魔法测试机",
+  "color": "7F3FB0",
+  "parts": [
+    {
+      "x": -3,
+      "y": 0,
+      "z": 0,
+      "elements": "modularmachinery:blockaspectproviderinput"
+    },
+    {
+      "x": -2,
+      "y": 0,
+      "z": 0,
+      "elements": "modularmachinery:blockmanaproviderinput"
+    },
+    {
+      "x": -1,
+      "y": 0,
+      "z": 0,
+      "elements": "modularmachinery:blocklifeessenceproviderinput"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "elements": "modularmachinery:blocklifeessenceprovideroutput"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "elements": "modularmachinery:blockmanaprovideroutput"
+    },
+    {
+      "x": 3,
+      "y": 0,
+      "z": 0,
+      "elements": "modularmachinery:blockaspectprovideroutput"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "elements": "modularmachinery:blockinputbus"
+    },
+    {
+      "x": 0,
+      "y": 1,
+      "z": 0,
+      "elements": "modularmachinery:blockoutputbus"
+    },
+    {
+      "x": 0,
+      "y": -1,
+      "z": 0,
+      "elements": "modularmachinery:blockcasing@0"
+    }
+  ]
+}

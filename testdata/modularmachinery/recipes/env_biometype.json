@@ -1,0 +1,25 @@
+{
+  "machine": "env_test",
+  "registryName": "env_biometype",
+  "recipeTime": 10,
+  "requirements": [
+    {
+      "type": "modularmachinery:item",
+      "io-type": "input",
+      "item": "minecraft:pumpkin",
+      "amount": 1
+    },
+    {
+      "type": "modularmachinery:item",
+      "io-type": "output",
+      "item": "minecraft:pumpkin_pie",
+      "amount": 1
+    },
+    {
+      "type": "gugu-utils:environment",
+      "io-type": "input",
+      "subType": "biome",
+      "biomeType": "desert"
+    }
+  ]
+}

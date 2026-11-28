@@ -1,0 +1,37 @@
+{
+  "registryname": "env_test",
+  "localizedname": "Environment Test",
+  "color": "C83C3C",
+  "parts": [
+    {
+      "x": -1,
+      "y": 0,
+      "z": 0,
+      "elements": "modularmachinery:blockinputbus"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "elements": "modularmachinery:blockoutputbus"
+    },
+    {
+      "x": -2,
+      "y": 0,
+      "z": 0,
+      "elements": "gugu-utils:environmenthatch"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "z": 0,
+      "elements": "gugu-utils:environmenthatch"
+    },
+    {
+      "x": 0,
+      "y": -1,
+      "z": 0,
+      "elements": "modularmachinery:blockcasing@0"
+    }
+  ]
+}

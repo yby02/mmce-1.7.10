@@ -1,0 +1,19 @@
+{
+  "machine": "magic_test",
+  "registryName": "magic_aspect_out",
+  "recipeTime": 10,
+  "requirements": [
+    {
+      "type": "modularmachinery:item",
+      "io-type": "input",
+      "item": "minecraft:dirt",
+      "amount": 1
+    },
+    {
+      "type": "modularmachinery:aspect",
+      "io-type": "output",
+      "aspect": "aqua",
+      "amount": 8
+    }
+  ]
+}

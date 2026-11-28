@@ -1,0 +1,19 @@
+{
+  "machine": "pipe_test",
+  "registryName": "pipe_test_lava",
+  "recipeTime": 10,
+  "requirements": [
+    {
+      "type": "modularmachinery:fluid",
+      "io-type": "input",
+      "fluid": "water",
+      "amount": 1000
+    },
+    {
+      "type": "modularmachinery:fluid",
+      "io-type": "output",
+      "fluid": "lava",
+      "amount": 1000
+    }
+  ]
+}

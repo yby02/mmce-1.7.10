@@ -1,0 +1,26 @@
+{
+  "machine": "env_test",
+  "registryName": "env_time_wrap",
+  "recipeTime": 10,
+  "requirements": [
+    {
+      "type": "modularmachinery:item",
+      "io-type": "input",
+      "item": "minecraft:wheat_seeds",
+      "amount": 1
+    },
+    {
+      "type": "modularmachinery:item",
+      "io-type": "output",
+      "item": "minecraft:wheat",
+      "amount": 1
+    },
+    {
+      "type": "gugu-utils:environment",
+      "io-type": "input",
+      "subType": "time",
+      "begin": 23000,
+      "end": 1000
+    }
+  ]
+}

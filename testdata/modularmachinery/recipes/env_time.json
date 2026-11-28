@@ -1,0 +1,26 @@
+{
+  "machine": "env_test",
+  "registryName": "env_time",
+  "recipeTime": 10,
+  "requirements": [
+    {
+      "type": "modularmachinery:item",
+      "io-type": "input",
+      "item": "minecraft:gravel",
+      "amount": 1
+    },
+    {
+      "type": "modularmachinery:item",
+      "io-type": "output",
+      "item": "minecraft:flint",
+      "amount": 1
+    },
+    {
+      "type": "gugu-utils:environment",
+      "io-type": "input",
+      "subType": "time",
+      "begin": 1000,
+      "end": 2000
+    }
+  ]
+}

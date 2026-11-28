@@ -1,0 +1,12 @@
+{
+  "machine": "mek_eio_assembler",
+  "registryName": "mek_eio_basic_capacitor",
+  "recipeTime": 100,
+  "requirements": [
+    { "type": "modularmachinery:energy", "io-type": "input",  "energyPerTick": 40 },
+    { "type": "modularmachinery:item",   "io-type": "input",  "item": "Mekanism:Ingot@4", "amount": 2 },
+    { "type": "modularmachinery:item",   "io-type": "input",  "item": "Mekanism:EnrichedAlloy", "amount": 1 },
+    { "type": "modularmachinery:item",   "io-type": "input",  "item": "Mekanism:ControlCircuit@0", "amount": 1 },
+    { "type": "modularmachinery:item",   "io-type": "output", "item": "EnderIO:itemBasicCapacitor@0", "amount": 2 }
+  ]
+}

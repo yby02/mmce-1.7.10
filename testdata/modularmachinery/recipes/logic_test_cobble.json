@@ -1,0 +1,9 @@
+{
+  "machine": "logic_test",
+  "registryName": "logic_test_cobble",
+  "recipeTime": 40,
+  "requirements": [
+    { "type": "modularmachinery:item", "io-type": "input",  "item": "minecraft:cobblestone", "amount": 1 },
+    { "type": "modularmachinery:item", "io-type": "output", "item": "minecraft:stone", "amount": 1 }
+  ]
+}

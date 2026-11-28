@@ -1,0 +1,25 @@
+{
+  "machine": "env_test",
+  "registryName": "env_rain",
+  "recipeTime": 10,
+  "requirements": [
+    {
+      "type": "modularmachinery:item",
+      "io-type": "input",
+      "item": "minecraft:sand",
+      "amount": 1
+    },
+    {
+      "type": "modularmachinery:item",
+      "io-type": "output",
+      "item": "minecraft:glass",
+      "amount": 1
+    },
+    {
+      "type": "gugu-utils:environment",
+      "io-type": "input",
+      "subType": "weather",
+      "weather": "raining"
+    }
+  ]
+}

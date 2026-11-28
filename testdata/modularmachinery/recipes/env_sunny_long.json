@@ -1,0 +1,25 @@
+{
+  "machine": "env_test",
+  "registryName": "env_sunny_long",
+  "recipeTime": 200,
+  "requirements": [
+    {
+      "type": "modularmachinery:item",
+      "io-type": "input",
+      "item": "minecraft:iron_ore",
+      "amount": 1
+    },
+    {
+      "type": "modularmachinery:item",
+      "io-type": "output",
+      "item": "minecraft:iron_ingot",
+      "amount": 1
+    },
+    {
+      "type": "gugu-utils:environment",
+      "io-type": "input",
+      "subType": "weather",
+      "weather": "SUNNY"
+    }
+  ]
+}

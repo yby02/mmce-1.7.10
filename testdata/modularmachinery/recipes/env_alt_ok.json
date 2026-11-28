@@ -1,0 +1,26 @@
+{
+  "machine": "env_test",
+  "registryName": "env_alt_ok",
+  "recipeTime": 10,
+  "requirements": [
+    {
+      "type": "modularmachinery:item",
+      "io-type": "input",
+      "item": "minecraft:bone",
+      "amount": 1
+    },
+    {
+      "type": "modularmachinery:item",
+      "io-type": "output",
+      "item": "minecraft:dye@15",
+      "amount": 1
+    },
+    {
+      "type": "gugu-utils:environment",
+      "io-type": "input",
+      "subType": "altitude",
+      "begin": 0,
+      "end": 255
+    }
+  ]
+}

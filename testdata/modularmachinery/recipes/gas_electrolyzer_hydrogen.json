@@ -1,0 +1,10 @@
+{
+  "machine": "gas_electrolyzer",
+  "registryName": "gas_electrolyzer_hydrogen",
+  "recipeTime": 40,
+  "requirements": [
+    { "type": "modularmachinery:fluid",  "io-type": "input",  "fluid": "water", "amount": 100 },
+    { "type": "modularmachinery:energy", "io-type": "input",  "energyPerTick": 20 },
+    { "type": "modularmachinery:gas",    "io-type": "output", "gas": "hydrogen", "amount": 100 }
+  ]
+}

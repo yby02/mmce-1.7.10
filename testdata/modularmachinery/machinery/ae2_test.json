@@ -1,0 +1,48 @@
+{
+  "registryname": "ae2_test",
+  "localizedname": "AE2 测试机",
+  "color": "6B4FB0",
+  "parts": [
+    {
+      "x": [
+        -2,
+        -1,
+        1,
+        2
+      ],
+      "y": 0,
+      "z": 0,
+      "elements": "modularmachinery:blockcasing@0"
+    },
+    {
+      "x": -2,
+      "y": 0,
+      "z": 1,
+      "elements": "modularmachinery:blockmeiteminputbus"
+    },
+    {
+      "x": -1,
+      "y": 0,
+      "z": 1,
+      "elements": "modularmachinery:blockmefluidinputbus"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "elements": "modularmachinery:blockmepatternprovider"
+    },
+    {
+      "x": 1,
+      "y": 0,
+      "z": 1,
+      "elements": "modularmachinery:blockmefluidoutputbus"
+    },
+    {
+      "x": 2,
+      "y": 0,
+      "z": 1,
+      "elements": "modularmachinery:blockmeitemoutputbus"
+    }
+  ]
+}

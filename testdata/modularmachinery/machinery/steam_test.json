@@ -1,0 +1,25 @@
+{
+  "registryname": "steam_test",
+  "localizedname": "蒸汽测试机",
+  "color": "8F8F8F",
+  "parts": [
+    {
+      "x": 1,
+      "y": 0,
+      "z": 0,
+      "elements": "modularmachinery:blockfluidoutputhatch"
+    },
+    {
+      "x": 0,
+      "y": 0,
+      "z": 1,
+      "elements": "modularmachinery:blockinputbus"
+    },
+    {
+      "x": 0,
+      "y": -1,
+      "z": 0,
+      "elements": "modularmachinery:blockcasing@0"
+    }
+  ]
+}

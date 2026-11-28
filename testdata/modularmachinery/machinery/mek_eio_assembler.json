@@ -1,0 +1,28 @@
+{
+  "registryname": "mek_eio_assembler",
+  "localizedname": "Mek-EIO 装配机",
+  "requires-blueprint": false,
+  "color": "8A9BA8",
+  "modifiers": [
+    {
+      "elements": "Mekanism:BasicBlock@5",
+      "x": 0, "y": 1, "z": 0,
+      "description": "顶部前方换成钢块：配方耗时减半",
+      "modifier": { "target": "modularmachinery:duration", "io": "input", "operation": 1, "multiplier": 0.5 }
+    }
+  ],
+  "parts": [
+    { "x": [-1, 0, 1], "y": -1, "z": [0, 1, 2], "elements": "Mekanism:BasicBlock@8" },
+
+    { "x": -1, "y": 0, "z": 0, "elements": "modularmachinery:blockinputbus" },
+    { "x":  1, "y": 0, "z": 0, "elements": "modularmachinery:blockoutputbus" },
+    { "x": -1, "y": 0, "z": 1, "elements": "modularmachinery:blockfluidinputhatch" },
+    { "x": [0, 1], "y": 0, "z": 1, "elements": "modularmachinery:blockcasing@5" },
+    { "x": [-1, 0, 1], "y": 0, "z": 2, "elements": "modularmachinery:blockcasing@0" },
+
+    { "x": 0, "y": 1, "z": 1, "elements": "modularmachinery:blockenergyinputhatch" },
+    { "x": 0, "y": 1, "z": 0, "elements": ["modularmachinery:blockcasing@0", "Mekanism:BasicBlock@5"] },
+    { "x": [-1, 1], "y": 1, "z": [0, 1], "elements": "modularmachinery:blockcasing@0" },
+    { "x": [-1, 0, 1], "y": 1, "z": 2, "elements": "modularmachinery:blockcasing@0" }
+  ]
+}

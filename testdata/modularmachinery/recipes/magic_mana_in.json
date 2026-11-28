@@ -1,0 +1,24 @@
+{
+  "machine": "magic_test",
+  "registryName": "magic_mana_in",
+  "recipeTime": 10,
+  "requirements": [
+    {
+      "type": "modularmachinery:item",
+      "io-type": "input",
+      "item": "minecraft:sand",
+      "amount": 1
+    },
+    {
+      "type": "modularmachinery:mana",
+      "io-type": "input",
+      "amount": 1000
+    },
+    {
+      "type": "modularmachinery:item",
+      "io-type": "output",
+      "item": "minecraft:glass",
+      "amount": 1
+    }
+  ]
+}
