@@ -116,7 +116,7 @@ public abstract class AbstractMachine {
     }
 
     public boolean isHasFactory() {
-        return hasFactory;
+        return hasFactory || factoryOnly;
     }
 
     public void setHasFactory(boolean hasFactory) {

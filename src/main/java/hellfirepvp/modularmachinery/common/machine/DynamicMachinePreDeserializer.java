@@ -74,19 +74,21 @@ public class DynamicMachinePreDeserializer implements JsonDeserializer<DynamicMa
     }
 
     public static boolean getHasFactory(JsonObject root) throws JsonParseException {
-        JsonElement elementHasFactory = root.get("has-factory");
-        if (!elementHasFactory.isJsonPrimitive() || !elementHasFactory.getAsJsonPrimitive().isBoolean()) {
-            throw new JsonParseException("'has-factory' has to be either 'true' or 'false'!");
-        }
-        return elementHasFactory.getAsJsonPrimitive().getAsBoolean();
+        return getFactoryFlag(root, "has-factory");
     }
 
     public static boolean getFactoryOnly(JsonObject root) throws JsonParseException {
-        JsonElement elementFactoryOnly = root.get("factory-only");
-        if (!elementFactoryOnly.isJsonPrimitive() || !elementFactoryOnly.getAsJsonPrimitive().isBoolean()) {
-            throw new JsonParseException("'factory-only' has to be either 'true' or 'false'!");
+        return getFactoryFlag(root, "factory-only");
+    }
+
+    private static boolean getFactoryFlag(JsonObject root, String key) {
+        JsonElement element = root.get(key);
+        if (element != null && element.isJsonPrimitive()) {
+            String value = element.getAsString();
+            if ("true".equalsIgnoreCase(value)) return true;
+            if ("false".equalsIgnoreCase(value)) return false;
         }
-        return elementFactoryOnly.getAsJsonPrimitive().getAsBoolean();
+        throw new JsonParseException("'" + key + "' has to be either 'true' or 'false'!");
     }
 
     @Override
